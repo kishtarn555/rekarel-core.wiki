@@ -47,7 +47,7 @@ compile("class program { program() { move(); }}", false)
 
 ## detectLanguage(code)
 
-This functions detects the language using the first lines of code ("iniciar-programa" or "class program")
+This functions detects the language using the first token ("iniciar-programa"/"usa" or "class"/"import")
 
 Arguments
 * `code`: string - The source code to analyze 
@@ -55,7 +55,15 @@ Arguments
 Returns
 * "java" | "pascal" | "unknown" - A string with the identified language, if it cannot identify a valid syntax, it returns "unknown"
 
+### Example
 
+```javascript
+detectLanguage("class") // returns 'java'
+detectLanguage("inicia-ejecucion") // returns 'pascal'
+detectLanguage("Random string") // returns 'unknown'
+detectLanguage("/* comment */ import") // returns 'java'
+detectLanguage("{ comment } usa") // returns 'pascal'
+```
 
 
 
