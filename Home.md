@@ -95,3 +95,67 @@ Returns
 
 Throws
 * If the source code is not valid, it throws an compiler error
+
+## transpileCode(code, target)
+
+Takes a code and transpile it into the target language
+
+> *Notice*: This does not perform a thorough check in the grammar of the source code. So undefined functions and such will be passed as is.
+
+Arguments
+* code: string - The source code to transpile
+* target: "java"|"pascal" - The target language to transpile to
+
+Returns
+* A string thats the resulting source code
+
+Throws: If the code is not valid
+
+### Example
+
+```javascript
+transpileCode("class program { program() { move(); } }", "pascal")
+```
+
+Returns the following
+
+```
+iniciar-programa
+
+	inicia-ejecucion
+		avanza;
+	termina-ejecucion   
+finalizar-programa
+```
+## generateOpcodesFromIR(data, exportDebug)
+
+This function takes an IRObject and returns the program for the VM and extra data
+
+Arguments
+* data: IRObject -  An Abstract syntax tree
+* exportDebug: boolean - a flag, if false the debugData will be null, otherwise it will be emitted.
+
+Returns:
+* [program, DebugData] - A pair containing both the array of instructions for the VM and extra data about the program, useful for debuging it.
+
+Throws: If the AST is not valid
+
+## generateJavaFromIR(data)
+
+This function takes an IRObject and returns a java source code. It does not check grammar rules.
+
+Arguments
+* data: IRObject -  An Abstract syntax tree
+
+Returns
+* A string containing the java source code
+
+## generatePascalFromIR(data)
+
+This function takes an IRObject and returns a pascal source code. It does not check grammar rules.
+
+Arguments
+* data: IRObject -  An Abstract syntax tree
+
+Returns
+* A string containing the java source code
