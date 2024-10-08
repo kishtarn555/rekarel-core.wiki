@@ -22,7 +22,7 @@ ReKarel works on the Karel Virtual Machine, which can run a small instruction se
 
 ## compile(code, exportDebug?)
 
-This function takes a source code and generates
+This function takes either a java source code or a pascal source code and generates the program for the VM, it may also generate extra data about the program.
 
 Arguments
 * `code`: string
@@ -30,6 +30,9 @@ Arguments
 
 Returns
 * [program, DebugData] - A pair containing both the array of instructions for the VM and extra data about the program, useful for debuging it.
+
+Throws
+* If the source code is not valid, it throws an compiler error
 
 ### Example 
 
@@ -65,5 +68,30 @@ detectLanguage("/* comment */ import") // returns 'java'
 detectLanguage("{ comment } usa") // returns 'pascal'
 ```
 
+## javaCompiler(code, exportDebug?)
 
+This function takes a java source code and generates the program for the VM, it may also generate extra data about the program.
 
+Arguments
+* `code`: string
+* `exportDebug`: boolean - (optional, default false). If false, DebugData will be null.
+
+Returns
+* [program, DebugData] - A pair containing both the array of instructions for the VM and extra data about the program, useful for debuging it.
+
+Throws
+* If the source code is not valid, it throws an compiler error
+
+## pascalCompiler(code, exportDebug?)
+
+This function takes a pascal source code and generates the program for the VM, it may also generate extra data about the program.
+
+Arguments
+* `code`: string
+* `exportDebug`: boolean - (optional, default false). If false, DebugData will be null.
+
+Returns
+* [program, DebugData] - A pair containing both the array of instructions for the VM and extra data about the program, useful for debuging it.
+
+Throws
+* If the source code is not valid, it throws an compiler error
