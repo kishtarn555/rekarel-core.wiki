@@ -166,6 +166,9 @@ ReKarel/core also includes object to process a Karel World and it's runtime (VM)
 
 It contains the following
 
+![UML drawio](https://github.com/user-attachments/assets/08bdbf88-28b4-4b72-933f-a9f2d431e319)
+
+
 ## World
 
 Represents a Karel World, it keeps track of both the starting state and the current state. Contains information such as beepers, walls, Karel position, etc.
