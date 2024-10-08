@@ -6,7 +6,7 @@ ReKarel/Core is a typescript package that enables the usage of ReKarel. You may 
 This library includes a Compiler for both ReKarel Java and ReKarel Pascal, and a interpreter (virtual machine) to run the code. As well as a compilers
 
 
-The library can be seen in two parts. The compiler and the VM.
+The library can be seen in two parts. The compiler and the Virtual Machine.
 
 # Compiler
 
@@ -159,3 +159,45 @@ Arguments
 
 Returns
 * A string containing the java source code
+
+# Virtual Machine 
+
+ReKarel/core also includes object to process a Karel World and it's runtime (VM)
+
+It contains the following
+
+## World
+
+Represents a Karel World, it keeps track of both the starting state and the current state. Contains information such as beepers, walls, Karel position, etc.
+
+More information about this class can be found [here](https://github.com/kishtarn555/rekarel-core/wiki/World)
+
+### Example
+
+```javascript
+let world = new World(30, 40) //Create a world of 30x40
+world.setBagBuzzers(-1) //Set infinite beepers in the bag
+world.move(3, 4) // Move Karel to row 3, column 4.
+console.log(world.output()) // Generate the output XML
+```
+
+## Runtime
+ A class that holds the state of computation and executes opcodes.
+
+The Karel Virtual Machine is a simple, stack-based virtual machine with a small number of opcodes, based loosely on the Java Virtual Machine.
+
+### Example
+
+```javascript
+let world = new World(30, 40) //Create a world of 30x40
+
+//Let's then run completely a program:
+
+let runtime = world.runtime //A world generates a runtime automatically, it is recommended to always use a world runtime.
+runtime.load( [["LINE",0,28],["WORLDWALLS"],["ORIENTATION"],["MASK"],["AND"],["NOT"],["EZ","WALL"],["FORWARD"],["LINE",0,0],["HALT"]] ) //Load the program
+runtime.start() // Fire the start event
+while (runtime.state.running) {
+  runtime.step() //Advance the program
+}
+
+```
