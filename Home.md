@@ -20,11 +20,42 @@ ReKarel works on the Karel Virtual Machine, which can run a small instruction se
 
 
 
-## Compile
+## compile(code, exportDebug?)
 
 This function takes a source code and generates
 
 Arguments
-* code: string
-* export: boolean (default false). If true, it returns a DebugData object containing extra information about the program
+* `code`: string
+* `exportDebug`: boolean - (optional, default false). If false, DebugData will be null.
+
+Returns
+* [program, DebugData] - A pair containing both the array of instructions for the VM and extra data about the program, useful for debuging it.
+
+### Example 
+
+```javascript
+compile("class program { program() { move(); }}", false)
+```
+
+```javascript
+[
+ [["LINE",0,28],["WORLDWALLS"],["ORIENTATION"],["MASK"],["AND"],["NOT"],["EZ","WALL"],["FORWARD"],["LINE",0,0],["HALT"]],
+ null
+]
+
+```
+
+## detectLanguage(code)
+
+This functions detects the language using the first lines of code ("iniciar-programa" or "class program")
+
+Arguments
+* `code`: string - The source code to analyze 
+
+Returns
+* "java" | "pascal" | "unknown" - A string with the identified language, if it cannot identify a valid syntax, it returns "unknown"
+
+
+
+
 
