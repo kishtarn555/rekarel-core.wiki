@@ -71,3 +71,7 @@ export interface YY {
 ```
 
 ## IRInstruction
+
+
+It is a node of the AST, it may be of the following type:
+
