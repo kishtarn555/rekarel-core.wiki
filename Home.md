@@ -186,6 +186,8 @@ console.log(world.output()) // Generate the output XML
 
 The Karel Virtual Machine is a simple, stack-based virtual machine with a small number of opcodes, based loosely on the Java Virtual Machine.
 
+More information can be found [here](https://github.com/kishtarn555/rekarel-core/wiki/Runtime).
+
 ### Example
 
 ```javascript
