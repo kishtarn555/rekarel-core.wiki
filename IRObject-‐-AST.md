@@ -215,16 +215,244 @@ It reperesents a EQ opcode.
 It reperesents a EZ opcode.
 
 ```ts
-export enum ErrorType {
-  INSTRUCTION = "INSTRUCTION",
-  STACK = "STACK",
-  WALL = "WALL",
-  WORLDUNDERFLOW = "WORLDUNDERFLOW",
-  BAGUNDERFLOW = "BAGUNDERFLOW",
-  INVALIDOPCODE = "INVALIDOPCODE",
-  STACKMEMORY = "STACKMEMORY",
-  CALLSIZE = "CALLMEMORY"
-}
-
-export type ErrorLiteral = keyof typeof ErrorType;
+export type ErrorLiteral = "WALL"|"WORLDUNDERFLOW"| "BAGUNDERFLOW";
 ```
+
+## JZ
+
+```ts
+[instruction: "JZ", offset:number]
+```
+
+Represents a JZ opcode
+
+
+## JZ
+
+```ts
+[instruction: "JZ", offset:number]
+```
+
+Represents a JZ opcode
+
+## JMP
+
+```ts
+[instruction: "JMP", offset: number]
+```
+
+Represents a JMP opcode
+
+## FORWARD
+
+```ts
+[instruction: "FORWARD"]
+```
+
+Represents a move. When parsed to opcode it also generates the RTE checks and a FORWARD opcode
+
+## WORLDBUZZERS
+
+```ts
+[instruction: "WORLDBUZZERS"] 
+```
+
+Represents an WORLDBUZZERS Opcode
+
+## BAGBUZZERS
+
+```ts
+[instruction: "BAGBUZZERS"]
+```
+
+Represents a BAGBUZZERS opcode
+
+## PICKBUZZER 
+```ts
+[instruction: "PICKBUZZER"]
+```
+
+Represents a pickbeeper. When parsed to opcode it also generates the RTE checks and a PICKBUZZER opcode
+
+## LEAVEBUZZER
+```ts
+[instruction: "LEAVEBUZZER"]
+```
+
+Represents a putbeeper. When parsed to opcode it also generates the RTE checks and a LEAVEBUZZER opcode
+
+## LOAD
+```ts
+[instruction: "LOAD", value: number]
+```
+
+Represents a LOAD opcode
+
+## POP
+```ts
+[instruction: "POP"]
+```
+
+Represents a LOAD opcode
+
+## DUP
+```ts
+[instruction: "DUP"]
+```
+
+Represents a DUP opcode
+
+## DEC
+```ts
+[instruction: "DEC", amount: number]
+```
+
+Represents a DEC opcode
+
+## INC
+```ts
+[instruction: "INC", amount: number]
+```
+
+Represents a INC opcode
+
+## CALL
+```ts
+[instruction: "CALL", data:IRCall]
+```
+
+Represents a CALL opcode. The second arguments contains the data of the call.
+
+When parsed, it produces the following instructions:
+
+* Load the parameters
+* Load the parameter count
+* Call line
+* call opcode
+* call line
+
+## RET (Explicit return)
+```ts
+[instruction: "RET", term: IRRet]
+```
+
+This is a return statement with a term. If it is a void return, then term should be a VOID atom with `[["LOAD", 0]]` code.
+
+## RET (Implicit return)
+```ts
+[instruction: "RET", dummy:"__DEFAULT", loc:YYLoc]
+```
+
+This represents an implicit return that is the last IRInstruction of the IRFunction.code, it is implicitly treated a void return 0; But it does not produce any typeError when parsing it to opcode.
+
+## PARAM
+```
+[instruction: "PARAM", index: number]
+```
+
+Represents a PARAM opcode
+
+## SRET
+```
+[instruction: "SRET"]
+```
+
+Represents a SRET opcode
+
+## LRET
+```
+[instruction: "LRET"]
+```
+
+Represents a LRET opcode
+
+## LT
+```
+[instruction: "LT"]
+```
+
+Represents a LT opcode
+
+## LTE
+```
+[instruction: "LTE"]
+```
+
+Represents a LTE opcode
+
+## VAR
+```ts
+[instruction: "VAR", data:IRVar]
+```
+
+Represents a variable, parameter or if IRObject.variablesCanBeFunctions is set to true, it can be parsed to a parameterless call.
+
+Although shadowing is not encouraged by the ReKarel standard and it is forbidden in ReKarel Java and ReKarel Pascal, if it happens it attemps to parse in this order
+
+1) First attempts to parse it as a Param call
+2) If it cannot, it attempts to parse it as a Variable
+3) If it fails and the flag is set, it attempts to parse it as a function call
+4) If it fails, then it gives Compilation error
+
+## TAG
+```ts
+[instruction: "TAG", data:string]
+```
+
+It represents a TAG, this is used for jumps by tag. This are removed by the time the Opcode is generated. It points to the instruction after this one.
+
+## TJMP
+```ts
+[instruction: "TJMP", data:string]
+```
+
+It parses to a JMP opcode, but it uses a tag to perform the jump
+
+
+## TJZ
+```ts
+[instruction: "TJZ", data:string]
+```
+
+It parses to a JZ opcode, but it uses a tag to perform the jump
+
+## REPEAT
+```ts
+[instruction: "REPEAT", data:IRRepeat]
+```
+
+Represents a repeat loop such as iterate or repetir. It uses the data of type IRRepeat to generate the opcodes
+
+## WHILE
+```ts
+[instruction: "WHILE", data:IRWhile]
+```
+
+Represents a while loop such as while or mientras. It uses the data of type IRWhile to generate the opcodes.
+
+## IF
+```ts
+[instruction: "IF", data:IRConditional]
+```
+
+Represents a if conditional such as if or si. It uses the data of type IRConditional generate the opcodes.
+
+## CONTINUE
+```ts
+[instruction: "CONTINUE", loc: YYLoc]
+```
+
+Represents a continue statement, it compiles to a JMP, guided by the loops in their parent
+
+## BREAK
+```ts
+[instruction: "BREAK", loc: YYLoc]
+```
+Represents a break statement, it compiles to a JMP, guided by the loops in their parent
+
+## TERM
+```ts
+[instruction: "TERM", data:IRTerm]
+```
+
+Represents a term, such as an boolean or numeric expression.
