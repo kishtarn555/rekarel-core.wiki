@@ -218,11 +218,6 @@ It reperesents a EZ opcode.
 export type ErrorLiteral = "WALL"|"WORLDUNDERFLOW"| "BAGUNDERFLOW";
 ```
 
-## JZ
-
-```ts
-[instruction: "JZ", offset:number]
-```
 
 Represents a JZ opcode
 
